@@ -1,0 +1,141 @@
+.aboutHero {
+    position: relative;
+    height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 0;
+    background: var(--color-bg-primary);
+}
+
+.backgroundImage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('/wcu_growth.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 1;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.2);
+    z-index: 2;
+}
+
+.content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    color: white;
+}
+
+.title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    margin: 0 0 1.5rem 0;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: white;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    color: white;
+}
+
+.breadcrumb a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.breadcrumb a:hover {
+    color: #ff0033;
+}
+
+.breadcrumb span {
+    color: white;
+}
+
+@media (max-width: 1024px) {
+    .aboutHero {
+        height: 350px;
+    }
+
+    .title {
+        font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+        margin: 0 0 1rem 0;
+    }
+
+    .breadcrumb {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .aboutHero {
+        height: 300px;
+        margin-bottom: 0;
+        padding: 0 1rem;
+    }
+
+    .title {
+        font-size: clamp(1.3rem, 3vw, 1.8rem);
+        margin-bottom: 1rem;
+        padding: 0;
+    }
+
+    .breadcrumb {
+        font-size: 0.85rem;
+        gap: 0.35rem;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 640px) {
+    .aboutHero {
+        height: 280px;
+        padding: 0 0.75rem;
+    }
+
+    .title {
+        font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+        margin-bottom: 0.75rem;
+    }
+
+    .breadcrumb {
+        font-size: 0.8rem;
+        gap: 0.25rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .aboutHero {
+        height: 250px;
+        padding: 0 0.5rem;
+    }
+
+    .title {
+        font-size: clamp(1rem, 2vw, 1.3rem);
+        margin-bottom: 0.5rem;
+    }
+
+    .breadcrumb {
+        font-size: 0.75rem;
+        gap: 0.2rem;
+    }
+}

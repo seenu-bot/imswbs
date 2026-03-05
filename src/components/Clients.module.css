@@ -1,0 +1,185 @@
+.clients {
+    padding: var(--spacing-xl) 0;
+    background: var(--color-bg-primary);
+    overflow: hidden;
+    /* Hide overflow for marquee */
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--color-text-secondary);
+    max-width: 600px;
+    margin: 0 auto 3rem auto;
+}
+
+/* Marquee Container */
+.marquee {
+    position: relative;
+    width: 100%;
+    /* Changed from 100vw to fit within container/section */
+    max-width: 100%;
+    overflow: hidden;
+    /* mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); */
+    /* Fade edges commented out for visibility safety */
+}
+
+/* Scrolling Track */
+.track {
+    display: flex;
+    gap: 4rem;
+    /* Spacing between logos */
+    width: max-content;
+    animation: scroll 90s linear infinite;
+    padding: 2rem 0;
+    /* Space for hover scaling */
+}
+
+.track:hover {
+    animation-play-state: paused;
+    /* Optional: Pause on hover */
+}
+
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+        /* Move half the width (one full set) */
+    }
+}
+
+.clientCard {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Min width to ensure decent size */
+    min-width: 150px;
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    cursor: pointer;
+}
+
+.clientCard:hover {
+    transform: scale(1.2);
+    /* Smooth Zoom as requested */
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.2));
+}
+
+.clientLogo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 150px;
+    /* Fixed width for consistency */
+    height: 80px;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+/* ensure the image fills the logo container and any overflow is clipped */
+.clientLogo {
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.logoImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: none;
+    transition: all 0.3s ease;
+}
+
+.clientCard:hover .logoImage {
+    filter: none;
+    transform: scale(1.1);
+}
+
+.clientCard:hover .clientLogo {
+    opacity: 1;
+}
+
+@media (max-width: 1024px) {
+    .clients {
+        padding: 2.5rem 0;
+    }
+
+    .track {
+        gap: 3rem;
+        padding: 1.5rem 0;
+    }
+
+    .clientCard {
+        min-width: 130px;
+    }
+
+    .clientLogo {
+        width: 130px;
+        height: 70px;
+    }
+}
+
+@media (max-width: 768px) {
+    .clients {
+        padding: 2rem 0;
+    }
+
+    .subtitle {
+        font-size: 0.95rem;
+        margin-bottom: 2rem;
+        max-width: 100%;
+    }
+
+    .track {
+        gap: 2rem;
+        padding: 1rem 0;
+    }
+
+    .clientCard {
+        min-width: 110px;
+    }
+
+    .clientCard:hover {
+        transform: scale(1.15);
+    }
+
+    .clientLogo {
+        width: 110px;
+        height: 60px;
+    }
+}
+
+@media (max-width: 480px) {
+    .clients {
+        padding: 1.5rem 0;
+    }
+
+    .subtitle {
+        font-size: 0.85rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .track {
+        gap: 1.5rem;
+        padding: 0.75rem 0;
+    }
+
+    .clientCard {
+        min-width: 90px;
+    }
+
+    .clientCard:hover {
+        transform: scale(1.1);
+    }
+
+    .clientLogo {
+        width: 90px;
+        height: 50px;
+    }
+
+    .logoImage {
+        filter: none;
+    }
+}
